@@ -1,0 +1,30 @@
+class Car:
+    def __init__(self, name, brand):
+        self.brand = brand
+        self.name = name
+
+    def drive(self):
+        print("Driving the car")
+
+    def show_info(self):
+        print("Car brand:", self.brand)
+        print("Name:", self.name)
+
+
+class Battery:
+    def __init__(self, capacity):
+        self.capacity = capacity
+
+    def charge(self):
+        print("Battery is charging")
+
+    def check_range(self, current_charge):
+        range_km = (current_charge / 100) * self.capacity
+        print("Estimated remaining range:", range_km, "km")
+
+
+class ElectricCar(Car, Battery):
+    def __init__(self, name, brand, capacity):
+        Car.__init__(self, name, brand)
+        Battery.__init__(self, capacity)
+
