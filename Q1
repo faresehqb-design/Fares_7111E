@@ -1,0 +1,59 @@
+1.1 Abstract Classes vs Interfaces
+What is an Abstract Class?
+
+An abstract class is a class that is used as a base class for other classes. It provides a general structure that child classes should follow. An abstract class can contain both implemented methods and abstract methods.
+
+What makes a method abstract in Python?
+
+A method is considered abstract when it is declared as an abstract method using Python's Abstract Base Class mechanism. The child classes are then required to provide an implementation for that method.
+
+Partial Abstraction vs Full Abstraction
+
+Partial abstraction means that a class contains both abstract methods and methods that already have an implementation.
+
+Full abstraction means that the class mainly defines what methods should exist without providing their implementation. Python does not have a separate interface keyword for full abstraction like some other programming languages.
+
+Does Python have an Interface keyword?
+
+No. Python does not have a dedicated interface keyword like Java. However, Python can achieve interface-like behavior using Abstract Base Classes, abstract methods, and Protocols.
+
+What happens if you try to instantiate an incomplete abstract class?
+
+If an abstract class still contains abstract methods that have not been implemented by a child class, Python does not allow an object to be created from that class. It raises a TypeError.
+
+1.2 Duck Typing vs Polymorphism
+What is Duck Typing?
+
+Duck typing is a concept in Python where the behavior of an object is more important than its specific class or type.
+
+The main idea is:
+
+If an object provides the required behavior, it can be used.
+
+This makes Python flexible because objects do not always need to belong to the same class or inheritance hierarchy.
+
+How can unrelated objects be used interchangeably?
+
+Two objects from completely different classes can be used by the same function if they provide the same required method or behavior.
+
+For example, different objects may have a method with the same name and purpose. A function can use that method without needing to know the exact class of the object.
+
+Duck Typing vs Method Overriding
+
+Method overriding occurs when a child class inherits from a parent class and provides its own implementation of a method inherited from the parent.
+
+Duck typing does not require inheritance. Objects from unrelated classes can be used in the same way as long as they provide the required behavior.
+
+Therefore, method overriding is mainly related to inheritance, while duck typing focuses on the behavior of objects.
+
+Example of Duck Typing Instead of Strict Type Checking
+
+Instead of checking the exact type of an object, Python can simply try to use the required method.
+
+If the object provides that method, it can be used. This avoids unnecessary type checking and makes the program more flexible.
+
+Conclusion
+
+Abstract classes provide a common structure for related classes and can require child classes to implement specific methods. Python does not have a traditional interface keyword, but it provides other mechanisms that can achieve similar behavior.
+
+Duck typing allows objects to be used based on what they can do rather than what type they are. This makes Python programs more flexible and supports polymorphism without always requiring inheritance.
