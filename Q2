@@ -1,0 +1,51 @@
+class Car:
+    def __init__(self, brand, color):
+        self.color = color
+        self.brand = brand
+
+
+class Garage:
+    def __init__(self, capacity):
+        self.__capacity = capacity
+        self.__available_spots = capacity
+        self.__cars = []
+
+    def add_car(self, car):
+        if self.__available_spots > 0:
+            self.__cars.append(car)
+            self.__available_spots -= 1
+            print(f"{car.color} {car.brand} entered the garage")
+        else:
+            print("The garage is full")
+
+    def remove_car(self, car):
+        if car in self.__cars:
+            self.__cars.remove(car)
+            self.__available_spots += 1
+            print(f"{car.color} {car.brand} left the garage")
+        else:
+            print("Car is not in the garage")
+
+    def display_available_spots(self):
+        print("Total capacity:", self.__capacity)
+        print("Available spots:", self.__available_spots)
+
+
+garage = Garage(2)
+
+car1 = Car("BMW", "Black")
+car2 = Car("Toyota", "White")
+car3 = Car("Kia", "Red")
+
+garage.display_available_spots()
+
+garage.add_car(car1)
+garage.add_car(car2)
+
+garage.display_available_spots()
+
+garage.add_car(car3)
+
+garage.remove_car(car1)
+
+garage.display_available_spots()
